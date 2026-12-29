@@ -48,4 +48,136 @@ The project follows a PatchCore-style anomaly detection pipeline.
 ## Dataset
 
 **Dataset:** MVTec LOCO AD  
-**Selected
+**Selected Category:** `screw_bag`
+
+The dataset contains normal and anomalous industrial product images, including structural and logical anomalies.
+
+Evaluation data:
+- Normal validation images: 60
+- Normal test images: 122
+- Structural anomaly test images: 82
+- Logical anomaly test images: 137
+- Total test images: 341
+
+## Evaluation Results
+
+The original maximum anomaly score method was the strongest among the three evaluated approaches.
+
+| Metric | Original Method |
+|---|---:|
+| Accuracy | 47.21% |
+| Precision | 86.79% |
+| Recall | 21.00% |
+| F1 Score | 33.82% |
+
+### Method Comparison
+
+| Metric | Original | Top 10% | Spatial |
+|---|---:|---:|---:|
+| Accuracy | 47.21% | 44.28% | 44.87% |
+| Precision | 86.79% | 96.77% | 81.63% |
+| Recall | 21.00% | 13.70% | 18.26% |
+| F1 Score | 33.82% | 24.00% | 29.85% |
+
+**Evaluation note:** These results are from the project's benchmark comparisons. The test labels were used to compare scoring methods, so these figures should not be interpreted as an untouched, independent final test estimate. The model also has limitations in detecting logical anomalies that may not have strong local visual differences.
+
+## Application Screenshots
+
+The application includes:
+- Overview dashboard
+- Image inspection workspace
+- Original image and anomaly heatmap
+- Defect overlay visualization
+- Inspection history
+- Performance trend charts
+- Model information
+
+## Project Structure
+
+```text
+Assembly_Defect_Detection/
+│
+├── app.py
+├── Industrial_Assembly_Defect_Detection (1).ipynb
+├── Final_Project_Evaluation_Report.txt
+├── original_test_results.csv
+├── spatial_test_results.csv
+├── threshold.npy
+│
+├── models/
+│   ├── model_config.json
+│   ├── patchcore_coreset.pt
+│   └── wide_resnet50_feature_extractor.pth
+│
+├── visualizations/
+│   ├── structural_anomaly_overlay.png
+│   └── successful_detection/
+│       └── detected_structural_defect.png
+│
+└── .gitignore
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dilnazpathan/Assembly_Defect_Detection.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd Assembly_Defect_Detection
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install streamlit torch torchvision numpy pandas opencv-python pillow
+```
+
+### 6. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## Future Improvements
+
+- Improve logical anomaly detection.
+- Increase defect detection recall.
+- Evaluate additional industrial product categories.
+- Improve localization accuracy.
+- Expand the dataset for better generalization.
+- Explore real-time industrial inspection integration.
+
+## Author
+
+**Dilnaz Pathan**
+
+GitHub: https://github.com/dilnazpathan
+
+## Repository
+
+[Assembly Defect Detection – GitHub](https://github.com/dilnazpathan/Assembly_Defect_Detection)
+
+---
+
+*INSPECTAI – Intelligent Visual Inspection for Industrial Quality Control.*
