@@ -1,0 +1,76 @@
+
+INDUSTRIAL ASSEMBLY DEFECT DETECTION
+FINAL MODEL EVALUATION REPORT
+========================================
+
+1. PROJECT OVERVIEW
+Dataset: MVTec LOCO AD
+Selected Category: screw_bag
+Model: PatchCore-style Anomaly Detection
+Feature Extractor: Wide ResNet50-2
+Pretrained Weights: ImageNet V2
+
+2. DATASET
+Normal test images: 122
+Structural anomalies: 82
+Logical anomalies: 137
+Total test images: 341
+
+3. MODEL CONFIGURATION
+Feature layers: layer2 and layer3
+Feature dimensions: 1536
+Coreset size: 3686
+Decision threshold: 49.7039
+
+4. ORIGINAL MODEL PERFORMANCE
+Accuracy: 47.21%
+Precision: 86.79%
+Recall: 21.00%
+F1 Score: 33.82%
+
+5. SCORING METHOD COMPARISON
+           Original  Top 10%  Spatial
+Accuracy     0.4721   0.4428   0.4487
+Precision    0.8679   0.9677   0.8163
+Recall       0.2100   0.1370   0.1826
+F1 Score     0.3382   0.2400   0.2985
+
+6. ORIGINAL MODEL CONFUSION MATRIX
+Prediction  Defective  Normal
+Actual                       
+Logical            17     120
+Normal              7     115
+Structural         29      53
+
+7. VISUALIZATION
+- Anomaly heatmap generated.
+- Heatmap overlay generated.
+- Normal and defective examples inspected.
+- Successful structural defect example saved.
+- Missed structural defect example inspected.
+
+8. BEST DETECTED STRUCTURAL EXAMPLE
+Dataset index: 185
+Anomaly score: 64.9686
+Prediction: Defective
+Actual class: Structural
+
+9. LIMITATIONS
+- Low overall defect recall.
+- Logical anomalies are particularly difficult to detect.
+- Some structural defects receive normal predictions.
+- Threshold calibration uses only 60 normal validation images.
+- Results are specific to the selected screw_bag category.
+
+10. CONCLUSION
+The PatchCore-style model demonstrates an
+unsupervised anomaly detection approach using
+pretrained deep visual features and a normal
+feature memory bank.
+
+Further improvements are needed for reliable
+industrial defect detection, particularly for
+logical anomalies.
+
+========================================
+END OF REPORT

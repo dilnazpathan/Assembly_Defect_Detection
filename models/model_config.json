@@ -1,0 +1,17 @@
+{
+    "model": "PatchCore-style Anomaly Detection",
+    "backbone": "Wide ResNet50-2",
+    "weights": "IMAGENET1K_V2",
+    "feature_layers": [
+        "layer2",
+        "layer3"
+    ],
+    "feature_dimensions": 1536,
+    "coreset_size": 3686,
+    "image_size": [
+        256,
+        256
+    ],
+    "threshold": 49.70392074584961,
+    "scoring_method": "Maximum nearest-neighbor patch distance"
+}
